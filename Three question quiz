@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Three Question Quiz</title>
+</head>
+<body>
+
+    <h2>Three Question Quiz</h2>
+
+    <div id="quiz">
+        <h3 id="question"></h3>
+        <div id="answers"></div>
+        <p id="result"></p>
+    </div>
+
+    <h3 id="score"></h3>
+
+    <script>
+        const questions = [
+            {
+                question: "What is the capital of India?",
+                answers: ["Chennai", "Delhi", "Mumbai"],
+                correct: "Delhi"
+            },
+            {
+                question: "Which language is used for web development?",
+                answers: ["HTML", "C", "Java"],
+                correct: "HTML"
+            },
+            {
+                question: "How many days are there in a week?",
+                answers: ["5", "7", "10"],
+                correct: "7"
+            }
+        ];
+
+        let current = 0;
+        let score = 0;
+
+        function showQuestion() {
+            document.getElementById("result").innerHTML = "";
+
+            if (current == questions.length) {
+                document.getElementById("quiz").style.display = "none";
+                document.getElementById("score").innerHTML =
+                    "Final Score: " + score + " / 3";
+                return;
+            }
+
+            document.getElementById("question").innerHTML =
+                questions[current].question;
+
+            let buttons = "";
+
+            questions[current].answers.forEach(answer => {
+                buttons += `<button onclick="checkAnswer('${answer}')">${answer}</button> `;
+            });
+
+            document.getElementById("answers").innerHTML = buttons;
+        }
+
+        function checkAnswer(answer) {
+            if (answer == questions[current].correct) {
+                score++;
+                document.getElementById("result").innerHTML = "Correct!";
+            } else {
+                document.getElementById("result").innerHTML = "Incorrect!";
+            }
+
+            current++;
+
+            document.getElementById("answers").innerHTML =
+                '<button onclick="showQuestion()">Next</button>';
+        }
+
+        showQuestion();
+    </script>
+
+</body>
+</html>
